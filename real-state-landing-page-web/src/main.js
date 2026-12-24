@@ -37,6 +37,19 @@ document.querySelectorAll(
     });
 });
 
+const yearLabel = document.querySelector("#currentYear");
+if (yearLabel) yearLabel.textContent = String(new Date().getFullYear());
+
+// The inquiry form is a visual front-end until a receiving service is configured.
+const contactForm = document.querySelector("#contactForm");
+const formStatus = document.querySelector("#formStatus");
+contactForm?.addEventListener("submit", event => {
+    event.preventDefault();
+    if (formStatus) {
+        formStatus.textContent = "النموذج غير مربوط حاليًا بخدمة استقبال الطلبات. يُرجى التواصل مع فريق VERTEX مباشرة بعد إضافة بيانات التواصل.";
+    }
+});
+
 // الأقسام اللي بنتابعها في الصفحة
 const sectionIds = [
     "home",
