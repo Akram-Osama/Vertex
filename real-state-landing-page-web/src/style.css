@@ -142,14 +142,14 @@ body.is-revealed .header {
 .brand {
     display: flex;
     align-items: center;
-    gap: 13px;
+    gap: 10px;
     flex: 0 0 auto;
 }
 
 .brand-logo {
     display: block;
-    width: 58px;
-    height: 48px;
+    width: 52px;
+    height: 44px;
 }
 
 .brand-text {
@@ -161,7 +161,7 @@ body.is-revealed .header {
 
 .brand-name {
     font-family: Arial, sans-serif;
-    font-size: 29px;
+    font-size: 27px;
     font-weight: 300;
     letter-spacing: 10px;
     line-height: 1.1;
@@ -179,13 +179,15 @@ body.is-revealed .header {
 /* NAVIGATION */
 
 .nav {
+    position: absolute;
+    left: 50%;
     display: flex;
     align-items: center;
     justify-content: center;
     gap: clamp(17px, 2.5vw, 42px);
-    flex: 1;
     direction: rtl;
     white-space: nowrap;
+    transform: translateX(-50%);
 }
 
 .nav-link {
@@ -236,12 +238,12 @@ body.is-revealed .header {
 .hero-content {
     position: absolute;
     top: 50%;
-    left: 9.4%;
+    right: 9.4%;
 
     width: min(460px, 40vw);
 
-    direction: ltr;
-    text-align: left;
+    direction: rtl;
+    text-align: right;
 
     opacity: 0;
     visibility: hidden;
@@ -283,7 +285,7 @@ body.is-revealed .header {
     letter-spacing: -1.8px;
 
     direction: rtl;
-    text-align: left;
+    text-align: right;
 }
 
 .hero-content h1 span {
@@ -299,7 +301,7 @@ body.is-revealed .header {
     line-height: 1.95;
 
     direction: rtl;
-    text-align: left;
+    text-align: right;
 }
 
 /* DISCOVER LINK — NO WATCH VIDEO BUTTON */
@@ -550,6 +552,7 @@ body.is-revealed .header {
     }
 
     .nav {
+        left: 50%;
         gap: 18px;
     }
 
@@ -589,6 +592,7 @@ body.is-revealed .header {
         top: 83px;
         left: 0;
         right: 0;
+        transform: none;
 
         padding: 18px 24px;
 
@@ -607,15 +611,20 @@ body.is-revealed .header {
 
     .nav-link {
         padding: 12px 8px;
+        text-align: center;
     }
 
     .nav-link.active::after {
         width: 30px;
         bottom: 5px;
+        right: auto;
+        left: 50%;
+        transform: translateX(-50%);
     }
 
     .hero-content {
-        left: 7%;
+        right: 7%;
+        left: auto;
         width: min(500px, 70vw);
     }
 
@@ -627,7 +636,7 @@ body.is-revealed .header {
 
 @media (max-width: 600px) {
     .hero-video {
-        object-position: 53% center;
+        object-position: 48% center;
     }
 
     .hero-overlay {
@@ -651,12 +660,12 @@ body.is-revealed .header {
     }
 
     .brand-logo {
-        width: 36px;
-        height: 40px;
+        width: 32px;
+        height: 36px;
     }
 
     .brand-name {
-        font-size: 19px;
+        font-size: 18px;
         letter-spacing: 5px;
     }
 
@@ -680,7 +689,8 @@ body.is-revealed .header {
 
     .hero-content {
         top: 48%;
-        left: 7%;
+        right: 7%;
+        left: auto;
         width: 82%;
         transform: translateY(calc(-30% + 50px));
     }
